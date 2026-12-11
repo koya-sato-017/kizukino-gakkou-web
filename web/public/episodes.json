@@ -1,6 +1,6 @@
 {
   "channel_id": "606297aabe8d4428b912db34",
-  "updated_at": "2026-12-12T06:17:40+09:00",
+  "updated_at": "2026-12-12T07:17:41+09:00",
   "detail_failures": 0,
   "latest_published_at": "2026-12-12T06:00:06.524+09:00",
   "episodes": [
@@ -218,7 +218,7 @@
       "link": "https://stand.fm/episodes/6afba9fcb6657a6715874bdc",
       "description": "キズキノ仲間の皆さん！\n  2026年に流行ったものはなんですか？\n  起こった事はなんですか？\n  募集中です。レターで送ってください！！\n  締切は12/13 でも、今すぐ書きましょう\n  0:00 オープニング\n  0:50 本編\n  16:55 未来へ（Kiroro）\n  20:12 エンディング",
       "audio_url": "https://cdncf.stand.fm/audios/01M7KH0RPADB807NP0TE1Q20QP.m4a",
-      "details_checked_at": "2026-12-05T07:17:37+09:00",
+      "details_checked_at": "2026-12-12T07:17:41+09:00",
       "details_status": "ok",
       "index": 16
     },
@@ -314,7 +314,7 @@
       "link": "https://stand.fm/episodes/6af915638c1d46d1d601ea5e",
       "description": "皆さんの2026年の出来事を教えてください！\n  起こった事はなんですか？\n  自分の中で流行ったものは？\n  レターで書いて届けてください\n  締切は12/13です\n  0:00 オープニング\n  0:50 本編\n  16:24 結婚しようよ（吉田拓郎）\n  19:28 エンディング",
       "audio_url": "https://cdncf.stand.fm/audios/01M7EFQZD3RY88QV8VBDZ9Z7BE.m4a",
-      "details_checked_at": "2026-12-05T07:17:36+09:00",
+      "details_checked_at": "2026-12-12T07:17:40+09:00",
       "details_status": "ok",
       "index": 23
     },
@@ -422,7 +422,7 @@
       "link": "https://stand.fm/episodes/6af103305213a01b2b0feba5",
       "description": "今週の週末ライブは本日21:30から！！\n  さぁー、みんなで考えよう\n  2026年最終テーマは、、、、\n  締切は12/13 日曜日　24:00\n  0:00 オープニング\n  0:50 本編\n  14:43 恋人たちのクリスマス（マライアキャリー）\n  17:30 エンディング",
       "audio_url": "https://cdncf.stand.fm/audios/01M6YQC2RN6TW840W1RCTV7TWH.m4a",
-      "details_checked_at": "2026-12-05T07:17:37+09:00",
+      "details_checked_at": "2026-12-12T07:17:40+09:00",
       "details_status": "ok",
       "index": 31
     },
