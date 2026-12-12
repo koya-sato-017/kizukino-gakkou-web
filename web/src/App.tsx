@@ -20,7 +20,7 @@ import AudioPlayer from "./AudioPlayer";
 import { useAudioPlayer } from "./useAudioPlayer";
 import type { Episode } from "./episode";
 import BrandLogo from "./BrandLogo";
-import { extractSeriesName } from "./series";
+import { extractSeriesName, shouldShowSeries } from "./series";
 import "./App.css";
 
 interface EpisodeData {
@@ -93,7 +93,7 @@ function buildSeriesMap(episodes: Episode[]): SeriesInfo[] {
   // 通常は公開放送が5件以上。指定された新シリーズは初回から表示する。
   const seriesList: SeriesInfo[] = [];
   for (const [name, eps] of map.entries()) {
-    if (eps.length >= 5 || name === "歴史の主役から学ぶ") {
+    if (shouldShowSeries(name, eps.length)) {
       seriesList.push({
         name,
         displayName: name,
