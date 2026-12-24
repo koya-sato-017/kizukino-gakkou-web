@@ -18,14 +18,10 @@ class TokenExpiryTests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 check_expiry(value, today=date(2026, 10, 25))
 
-    def test_github_scheduler_expiration_points_to_the_correct_provider(self):
-        settings = {"variable": "SCHEDULER_TOKEN_EXPIRES_ON",
-                    "provider": "GitHub", "purpose": "GitHub起動用"}
-        with self.assertRaisesRegex(ValueError, "GitHubで更新"):
-            check_expiry("2026-11-24", today=date(2026, 10, 25), **settings)
-        self.assertIn("GitHub起動用トークン", check_expiry("2026-11-25", today=date(2026, 10, 25), **settings))
+    def test_points_to_cloudflare_when_renewal_is_required(self):
+        with self.assertRaisesRegex(ValueError, "Cloudflareで更新"):
+            check_expiry("2026-11-24", today=date(2026, 10, 25))
 
-    def test_github_scheduler_missing_expiration_is_not_treated_as_safe(self):
-        with self.assertRaisesRegex(ValueError, "SCHEDULER_TOKEN_EXPIRES_ON"):
-            check_expiry("", today=date(2026, 10, 25),
-                         variable="SCHEDULER_TOKEN_EXPIRES_ON", provider="GitHub", purpose="GitHub起動用")
+    def test_missing_expiration_names_the_required_variable(self):
+        with self.assertRaisesRegex(ValueError, "CLOUDFLARE_TOKEN_EXPIRES_ON"):
+            check_expiry("", today=date(2026, 10, 25))

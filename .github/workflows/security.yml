@@ -101,10 +101,6 @@ jobs:
         env:
           CLOUDFLARE_TOKEN_EXPIRES_ON: ${{ vars.CLOUDFLARE_TOKEN_EXPIRES_ON }}
         run: python -m src.check_token_expiry
-      - name: Warn before GitHub scheduler token expiration
-        env:
-          SCHEDULER_TOKEN_EXPIRES_ON: ${{ vars.SCHEDULER_TOKEN_EXPIRES_ON }}
-        run: python -m src.check_token_expiry --github-scheduler
 
   report:
     if: always() && github.ref == 'refs/heads/main'

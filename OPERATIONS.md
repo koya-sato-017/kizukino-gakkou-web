@@ -31,7 +31,7 @@ Cloudflare Worker `kizukino-gakkou-scheduler` のCronが毎時17分にGitHub Act
 | 公開直後 | 公開JSONが今回のデータと一致しない、読み込みに失敗、詳細取得の失敗がある |
 | 2時間ごとの独立した確認 | 最終取得から3時間超、最新の公開放送から72時間超、JSONが不正 |
 | 公開直後と2時間ごと | HTMLのCSP・埋め込み禁止などの保護設定が欠落・変更している |
-| 毎週月曜日09:30 (日本時間) | npm・Python依存に既知の脆弱性がある、監査通信が失敗、公開用・定期起動用トークンの期限まで30日以下 |
+| 毎週月曜日09:30 (日本時間) | npm・Python依存に既知の脆弱性がある、監査通信が失敗、Cloudflare公開用トークンの期限まで30日以下 |
 
 失敗時は `運用アラート: サイトの自動更新` または `運用アラート: 公開サイトの更新停止` というGitHub Issueを1件だけ作る。回復後に閉じる。失敗が継続しても同じIssueを増やさない。新しい障害は別Issueになる。
 
@@ -92,7 +92,6 @@ GitHubリポジトリ Settings → Secrets and variables → Actions に以下�
 | Variable | `CLOUDFLARE_SITE_URL` | `https://kizukino-gakkou.pages.dev/` |
 | Variable | `CLOUDFLARE_PAGES_PROJECT` | `kizukino-gakkou` |
 | Variable | `CLOUDFLARE_TOKEN_EXPIRES_ON` | Cloudflareに表示される実際の失効日 (YYYY-MM-DD) |
-| Variable | `SCHEDULER_TOKEN_EXPIRES_ON` | CloudflareからGitHubを起動するキーの実際の失効日 (YYYY-MM-DD) |
 
 トークンの値をコード、ログ、ドキュメントに書かない。アカウントID・URL・プロジェクト名とSecretはすべて必須。設定が不足した場合は公開ジョブを失敗させ、アラートで通知する。
 
@@ -136,16 +135,15 @@ npm run audit:security
 - GitHub Actionsは公式リポジトリの検証済みコミットSHAに固定する。Wranglerもバージョンを固定する。更新はDependabotの提案や公式リリースを確認して行う。
 - ビルド・監査・公開確認はGitHubの読み取り権限で実行する。Gitへの書き込みはJSONを保存する専用ジョブに分離し、Issue作成権限も報告ジョブだけに与える。Cloudflare Secretを使うのは公開ジョブだけ。
 - Cloudflare APIトークンは対象アカウントのCloudflare Pages編集権限に限定する。この権限はアカウント内のPagesプロジェクトに及ぶため、プロジェクト1件だけに限定された権限とは異なる。
-- 2026-10-25に既存トークンの有効期限を90日に変更。Cloudflare画面で確認した失効日は **2027-01-23**。値や権限の拡張は行っていない。
+- Cloudflare公開用トークンの失効日はGitHub Actionsの変数 `CLOUDFLARE_TOKEN_EXPIRES_ON` に記録する。
 - 期限の30日前から週次検査が失敗してIssueで通知する。期限切れでは自動更新の公開が失敗するが、公開済みの静的サイトは残る。期限の記録だけではトークン自体の有効性を証明できないため、通常の公開ジョブでも実際の認証を確認する。
 - 更新時はCloudflareで期限付きの同じ最小権限のトークンを用意し、GitHubの `CLOUDFLARE_API_TOKEN` と `CLOUDFLARE_TOKEN_EXPIRES_ON` を更新する。公開成功を確認し、不要になった旧トークンは失効する。値をログ・Issue・チャットへ貼り付けない。
 - GitHubとCloudflareの二段階認証を有効にし、復旧コードを本人が安全な場所に保管する。認証アプリやセキュリティキーの登録は本人が行う。
 
 ### 定期起動用の認証情報
 
-- 2026-10-31にGitHubのFine-grained personal access tokenを発行。対象は `koya-sato-017/kizukino-gakkou-web` だけ。Actionsの読み書きと、付随するMetadataの読み取りに限定する。ソースの書き込みや他リポジトリの管理権限は付けない。
-- 失効日は **2027-01-29**。値はCloudflare WorkerのProduction Secret `GITHUB_ACTIONS_TOKEN` に保存し、コード・ログ・GitHub変数・チャットへは記載しない。
-- GitHub変数 `SCHEDULER_TOKEN_EXPIRES_ON` には失効日だけを保存する。週次検査で30日前から通知する。更新時はCloudflareのSecretとGitHubの期限変数を両方更新する。
+- 非公開のGitHub Appを `koya-sato-017/kizukino-gakkou-web` だけにインストールする。Actionsの読み書きとMetadataの読み取りだけを許可する。
+- Workerは実行ごとに短期トークンを取得する。秘密鍵とIDはWorkerの本番Secret `GITHUB_APP_CREDENTIALS` に保存する。鍵の交換と動作確認は[定期起動Workerの手順](automation/cloudflare-scheduler/README.md)に従う。
 - Workerの一般公開URLとプレビューURLを無効化し、HTTP経由の任意実行も404にする。起動先のリポジトリ・ワークフロー・ブランチを固定する。
 
 ### ブラウザーの保護
